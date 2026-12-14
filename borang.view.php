@@ -15,59 +15,55 @@
 
     <div class="card shadow">
 
-        <div class="card-header bg-primary text-white text-center">
-            <h3>Student Equipment Borrowing Form</h3>
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h3 class="mb-0">Student Equipment Borrowing Form</h3>
+
+            <div>
+                <a href="index.php?sumber=session" class="btn btn-light btn-sm">Session</a>
+                <a href="index.php?sumber=cookies" class="btn btn-success btn-sm">Cookies</a>
+                <a href="index.php?sumber=mysql" class="btn btn-dark btn-sm">MySQL</a>
+            </div>
         </div>
 
         <div class="card-body">
 
-            <div class="mb-4 text-end">
-
-                <a href="index.php?sumber=session" class="btn btn-primary btn-sm">Session</a>
-
-                <a href="index.php?sumber=cookies" class="btn btn-success btn-sm">Cookies</a>
-
-                <a href="index.php?sumber=mysql" class="btn btn-dark btn-sm">MySQL</a>
-
-            </div>
-
             <form action="proses.php" method="POST">
 
                 <div class="mb-3">
-                    <label class="form-label">Student Name</label>
+                    <label class="form-label">Student Name <span class="text-danger">*</span></label>
 
                     <input type="text" name="nama" class="form-control"
                     value="<?= htmlspecialchars($data['nama'] ?? '') ?>">
 
                     <small class="text-danger">
-                        <?= $errors['nama'] ?? '' ?>
+                        <?= htmlspecialchars($errors['nama'] ?? '') ?>
                     </small>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Matric Number</label>
+                    <label class="form-label">Matric Number <span class="text-danger">*</span></label>
 
                     <input type="text" name="no_matrik" class="form-control"
                     value="<?= htmlspecialchars($data['no_matrik'] ?? '') ?>">
 
                     <small class="text-danger">
-                        <?= $errors['no_matrik'] ?? '' ?>
+                        <?= htmlspecialchars($errors['no_matrik'] ?? '') ?>
                     </small>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Email</label>
+                    <label class="form-label">Email <span class="text-danger">*</span></label>
 
                     <input type="email" name="emel" class="form-control"
                     value="<?= htmlspecialchars($data['emel'] ?? '') ?>">
 
                     <small class="text-danger">
-                        <?= $errors['emel'] ?? '' ?>
+                        <?= htmlspecialchars($errors['emel'] ?? '') ?>
                     </small>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Equipment</label>
+                    <label class="form-label">Equipment <span class="text-danger">*</span></label>
 
                     <select name="peralatan" class="form-select">
 
@@ -87,39 +83,39 @@
                     </select>
 
                     <small class="text-danger">
-                        <?= $errors['peralatan'] ?? '' ?>
+                        <?= htmlspecialchars($errors['peralatan'] ?? '') ?>
                     </small>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Borrowing Date</label>
+                    <label class="form-label">Borrowing Date <span class="text-danger">*</span></label>
 
                     <input type="date" name="tarikh_pinjam" class="form-control"
                     value="<?= htmlspecialchars($data['tarikh_pinjam'] ?? '') ?>">
 
                     <small class="text-danger">
-                        <?= $errors['tarikh_pinjam'] ?? '' ?>
+                        <?= htmlspecialchars($errors['tarikh_pinjam'] ?? '') ?>
                     </small>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Return Date</label>
+                    <label class="form-label">Return Date <span class="text-danger">*</span></label>
 
                     <input type="date" name="tarikh_pulang" class="form-control"
                     value="<?= htmlspecialchars($data['tarikh_pulang'] ?? '') ?>">
 
                     <small class="text-danger">
-                        <?= $errors['tarikh_pulang'] ?? '' ?>
+                        <?= htmlspecialchars($errors['tarikh_pulang'] ?? '') ?>
                     </small>
                 </div>
 
                 <div class="mb-3">
-                    <label class="form-label">Purpose of Borrowing</label>
+                    <label class="form-label">Purpose of Borrowing <span class="text-danger">*</span></label>
 
                     <textarea name="tujuan" class="form-control" rows="3"><?= htmlspecialchars($data['tujuan'] ?? '') ?></textarea>
 
                     <small class="text-danger">
-                        <?= $errors['tujuan'] ?? '' ?>
+                        <?= htmlspecialchars($errors['tujuan'] ?? '') ?>
                     </small>
                 </div>
 

@@ -76,44 +76,35 @@ if (!empty($errors)) {
 // Save data into Session
 $_SESSION['permohonan_pinjaman'] = $data;
 
-// Save last matric number for MySQL display
-$_SESSION['last_no_matrik'] = $no_matrik;
-
-// Save data into Cookies (maximum 1 hour)
+// Save data into Cookies (maximum 5 minutes)
 setcookie(
     'permohonan_pinjaman',
     json_encode($data),
-    time() + 3600,
+    time() + 300,
     '/'
 );
 
-// Check whether matric number already exists
-$check = mysqli_prepare($conn,
-    "SELECT id FROM permohonan_pinjaman WHERE no_matrik = ? LIMIT 1"
+// Check whether any record already exists (only ONE record allowed)
+$result = mysqli_query($conn,
+    "SELECT id FROM permohonan_pinjaman ORDER BY id ASC LIMIT 1"
 );
-
-mysqli_stmt_bind_param($check, "s", $no_matrik);
-mysqli_stmt_execute($check);
-
-$result = mysqli_stmt_get_result($check);
 $row = mysqli_fetch_assoc($result);
 
-mysqli_stmt_close($check);
-
-// If matric number exists, UPDATE existing record
 if ($row) {
 
+    // UPDATE the single existing record (including matric number)
     $stmt = mysqli_prepare($conn,
         "UPDATE permohonan_pinjaman
-        SET nama = ?, emel = ?, peralatan = ?,
+        SET nama = ?, no_matrik = ?, emel = ?, peralatan = ?,
         tarikh_pinjam = ?, tarikh_pulang = ?, tujuan = ?
         WHERE id = ?"
     );
 
     mysqli_stmt_bind_param(
         $stmt,
-        "ssssssi",
+        "sssssssi",
         $nama,
+        $no_matrik,
         $emel,
         $peralatan,
         $tarikh_pinjam,
@@ -124,7 +115,7 @@ if ($row) {
 
 } else {
 
-    // If matric number does not exist, INSERT new record
+    // No record yet, INSERT the first one
     $stmt = mysqli_prepare($conn,
         "INSERT INTO permohonan_pinjaman
         (nama, no_matrik, emel, peralatan, tarikh_pinjam, tarikh_pulang, tujuan)
