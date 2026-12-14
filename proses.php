@@ -76,33 +76,75 @@ if (!empty($errors)) {
 // Save data into Session
 $_SESSION['permohonan_pinjaman'] = $data;
 
-// Save data into Cookies (1 day)
+// Save last matric number for MySQL display
+$_SESSION['last_no_matrik'] = $no_matrik;
+
+// Save data into Cookies (maximum 1 hour)
 setcookie(
     'permohonan_pinjaman',
     json_encode($data),
-    time() + 86400,
+    time() + 3600,
     '/'
 );
 
-// Save data into MySQL
-$stmt = mysqli_prepare($conn,
-    "INSERT INTO permohonan_pinjaman
-    (nama, no_matrik, emel, peralatan, tarikh_pinjam, tarikh_pulang, tujuan)
-    VALUES (?, ?, ?, ?, ?, ?, ?)"
+// Check whether matric number already exists
+$check = mysqli_prepare($conn,
+    "SELECT id FROM permohonan_pinjaman WHERE no_matrik = ? LIMIT 1"
 );
 
-mysqli_stmt_bind_param(
-    $stmt,
-    "sssssss",
-    $nama,
-    $no_matrik,
-    $emel,
-    $peralatan,
-    $tarikh_pinjam,
-    $tarikh_pulang,
-    $tujuan
-);
+mysqli_stmt_bind_param($check, "s", $no_matrik);
+mysqli_stmt_execute($check);
 
+$result = mysqli_stmt_get_result($check);
+$row = mysqli_fetch_assoc($result);
+
+mysqli_stmt_close($check);
+
+// If matric number exists, UPDATE existing record
+if ($row) {
+
+    $stmt = mysqli_prepare($conn,
+        "UPDATE permohonan_pinjaman
+        SET nama = ?, emel = ?, peralatan = ?,
+        tarikh_pinjam = ?, tarikh_pulang = ?, tujuan = ?
+        WHERE id = ?"
+    );
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "ssssssi",
+        $nama,
+        $emel,
+        $peralatan,
+        $tarikh_pinjam,
+        $tarikh_pulang,
+        $tujuan,
+        $row['id']
+    );
+
+} else {
+
+    // If matric number does not exist, INSERT new record
+    $stmt = mysqli_prepare($conn,
+        "INSERT INTO permohonan_pinjaman
+        (nama, no_matrik, emel, peralatan, tarikh_pinjam, tarikh_pulang, tujuan)
+        VALUES (?, ?, ?, ?, ?, ?, ?)"
+    );
+
+    mysqli_stmt_bind_param(
+        $stmt,
+        "sssssss",
+        $nama,
+        $no_matrik,
+        $emel,
+        $peralatan,
+        $tarikh_pinjam,
+        $tarikh_pulang,
+        $tujuan
+    );
+}
+
+// Execute MySQL query
 mysqli_stmt_execute($stmt);
 
 mysqli_stmt_close($stmt);
